@@ -1,4 +1,4 @@
-# ~/.config/ghostty/config  (symlink -> ~/dotfiles/terminal-setup/ghostty-config)
+# ~/.config/ghostty/config  (macOS; symlink -> ~/dotfiles/terminal-setup/macos/ghostty-config)
 font-family = "JetBrainsMono Nerd Font"
 font-size = 10.5
 theme = Catppuccin Mocha
@@ -23,4 +23,7 @@ window-inherit-working-directory = true
 confirm-close-surface = false
 
 # every new Ghostty window/tab -> new tmux window next to the old ones
-command = /home/maciekgangus/.local/bin/tmux-start
+command = /Users/maciekgangus/.local/bin/tmux-start
+
+# macOS only: Cmd+B is swallowed here so it never reaches tmux/shell as text
+keybind = cmd+b=text:

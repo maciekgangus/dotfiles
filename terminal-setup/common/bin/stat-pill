@@ -1,0 +1,31 @@
+#!/bin/bash
+# tmux status segment: a rounded pill whose background fills up to the metric's percent.
+# usage: stat-pill cpu|ram|swap|bat   (prints nothing if the metric is unavailable)
+T=$HOME/.tmux/plugins
+case "$1" in
+  cpu)  label=CPU;  col='#89b4fa'; raw=$("$T/tmux-cpu/scripts/cpu_percentage.sh" 2>/dev/null) ;;
+  ram)  label=RAM;  col='#cba6f7'; raw=$("$T/tmux-cpu/scripts/ram_percentage.sh" 2>/dev/null) ;;
+  bat)  label=BAT;  col='#a6e3a1'; raw=$("$T/tmux-battery/scripts/battery_percentage.sh" 2>/dev/null) ;;
+  swap) label=SWP;  col='#f9e2af'
+        if [ "$(uname -s)" = Darwin ]; then
+          raw=$(sysctl -n vm.swapusage | awk '{t=$3; u=$6; sub(/M/,"",t); sub(/M/,"",u); if (t+0>0) printf "%.0f%%", u/t*100; else print "0%"}')
+        else
+          raw=$(awk '/SwapTotal/{t=$2} /SwapFree/{f=$2} END{if (t>0) printf "%.0f%%", (t-f)/t*100; else print "0%"}' /proc/meminfo)
+        fi ;;
+  *) exit 0 ;;
+esac
+pct=$(printf '%s' "$raw" | tr -dc '0-9.' | awk '{printf "%d", $1+0.5}')
+[ -n "$pct" ] || exit 0
+(( pct > 100 )) && pct=100
+text=$(printf '%s %d%%' "$label" "$pct")
+W=8; text=$(printf "%-*s" $W "$text"); text=${text:0:$W}
+fill=$(( pct * W / 100 ))
+dark='#313244'; ink='#11111b'; txt='#cdd6f4'
+out="#[fg=${col},bg=#181825]"
+for ((i = 0; i < W; i++)); do
+  ch=${text:i:1}
+  if (( i < fill )); then out+="#[fg=${ink},bg=${col},bold]${ch}"
+  else out+="#[fg=${txt},bg=${dark}]${ch}"; fi
+done
+out+="#[fg=${dark},bg=#181825]"
+printf '%s#[default]' "$out"
