@@ -5,3 +5,4 @@ secrets.zsh
 *.bak
 *.bak-*
 .terminal-setup-backup-*/
+brave/oled-theme/Cached Theme.pak
