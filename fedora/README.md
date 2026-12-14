@@ -2,6 +2,19 @@
 
 System-level tweaks that live outside `$HOME`. Nothing here is installed automatically.
 
+## Firewall and SSH: only key-based SSH inbound
+
+```bash
+sudo bash fedora/lockdown.sh
+```
+
+Disables SSH password and root login, removes every other inbound service and port
+(Tailscale UDP 41641 stays for direct connections), binds `tailscale0` to the same zone
+and clears the `trusted` zone sources. Backup goes to `/root/lockdown-backup-*`.
+
+Status: applied 2026-12-14. NFS, cockpit, Samba and metrics ports are no longer reachable
+from outside; k3s needs its pod/service networks trusted again if you start using it.
+
 ## GPU undervolt (RTX 5070 Ti, LACT)
 
 `lact-config.yaml` is a copy of `/etc/lact/config.yaml`: core offset +200 MHz (P0),
