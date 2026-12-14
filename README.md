@@ -1,14 +1,21 @@
 # dotfiles
 
-Personal config for Fedora.
+Single source of truth for my Fedora workstation config.
+
+```bash
+bash install.sh   # symlinks all user configs; old files are backed up
+```
 
 | Directory | What | How to install |
 |---|---|---|
-| `terminal-setup/` | Ghostty, tmux, zsh + Starship, Claude usage widget | `bash terminal-setup/install.sh` |
-| `nvim/` | Neovim (LazyVim) | `stow nvim` (or symlink `.config/nvim`) |
+| `terminal-setup/` | Ghostty, tmux, zsh + Starship, Claude usage widget | `install.sh` |
+| `nvim/` | Neovim (LazyVim) | `install.sh` |
+| `zsh/` | `.zshenv` | `install.sh` |
+| `git/` | Shared git settings (identity stays local) | `install.sh` |
+| `claude/` | Claude Code global instructions and keybindings | `install.sh` |
 | `tablet/` | Huion tablet (OpenTabletDriver) mapped to the Aorus monitor, GNOME | `bash tablet/install.sh` |
 | `ssh/` | SSH client config | `stow ssh` (or symlink `.ssh_config`) |
-| `fedora/` | System tweaks: GPU undervolt, keyring unlock | see [`fedora/README.md`](fedora/README.md) |
+| `fedora/` | Firewall/SSH lockdown, GPU undervolt, keyring unlock | see [`fedora/README.md`](fedora/README.md) |
 
-See [`terminal-setup/README.md`](terminal-setup/README.md) for details.
-Secrets never live here: use `~/.config/secrets.zsh` (chmod 600).
+This repo is public: secrets go to `~/.config/secrets.zsh` (chmod 600), and network
+details belong in a private repo.
