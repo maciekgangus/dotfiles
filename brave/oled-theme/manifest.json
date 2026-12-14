@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "OLED Black",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        0,
+        0,
+        0
+      ],
+      "frame_inactive": [
+        0,
+        0,
+        0
+      ],
+      "frame_incognito": [
+        0,
+        0,
+        0
+      ],
+      "frame_incognito_inactive": [
+        0,
+        0,
+        0
+      ],
+      "toolbar": [
+        0,
+        0,
+        0
+      ],
+      "ntp_background": [
+        0,
+        0,
+        0
+      ],
+      "background_tab": [
+        0,
+        0,
+        0
+      ],
+      "tab_text": [
+        224,
+        224,
+        224
+      ],
+      "bookmark_text": [
+        224,
+        224,
+        224
+      ],
+      "ntp_text": [
+        224,
+        224,
+        224
+      ],
+      "omnibox_text": [
+        224,
+        224,
+        224
+      ],
+      "toolbar_button_icon": [
+        224,
+        224,
+        224
+      ],
+      "tab_background_text": [
+        150,
+        150,
+        150
+      ],
+      "omnibox_background": [
+        18,
+        18,
+        18
+      ],
+      "ntp_link": [
+        138,
+        180,
+        248
+      ]
+    }
+  }
+}
