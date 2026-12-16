@@ -25,5 +25,5 @@ confirm-close-surface = false
 # every new Ghostty window/tab -> new tmux window next to the old ones
 command = /Users/maciekgangus/.local/bin/tmux-start
 
-# macOS only: Cmd+B is swallowed here so it never reaches tmux/shell as text
-keybind = cmd+b=text:
+# macOS only: Cmd+B sends the tmux prefix (Ctrl+B = \x02), so the next key goes to tmux
+keybind = cmd+b=text:\x02
