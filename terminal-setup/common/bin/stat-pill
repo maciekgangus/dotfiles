@@ -17,7 +17,31 @@ esac
 pct=$(printf '%s' "$raw" | tr -dc '0-9.' | awk '{printf "%d", $1+0.5}')
 [ -n "$pct" ] || exit 0
 (( pct > 100 )) && pct=100
-text=$(printf '%s %d%%' "$label" "$pct")
+if [ "$1" = bat ]; then
+  # battery: " +65W" while charging (real charge power), " AC" when plugged in but not charging
+  suffix=""
+  if [ "$(uname -s)" = Darwin ]; then
+    ioreg=$(ioreg -rn AppleSmartBattery -w0 2>/dev/null)
+    if printf '%s' "$ioreg" | grep -qE '"IsCharging" = Yes'; then
+      suffix=$(printf '%s' "$ioreg" | python3 -c '
+import re, sys
+s = sys.stdin.read()
+def num(k):
+    m = re.search(r"\"%s\" = (-?\d+)" % k, s)
+    return int(m.group(1)) if m else 0
+a = num("InstantAmperage")
+if a >= 2**63: a -= 2**64          # the field is unsigned in ioreg
+w = round(abs(a) * num("Voltage") / 1e6)   # mA * mV = uW
+print(f" +{w}W" if w else "")
+' 2>/dev/null)
+    elif printf '%s' "$ioreg" | grep -qE '"ExternalConnected" = Yes'; then
+      suffix=" AC"
+    fi
+  fi
+  text=$(printf '%s%s' "$pct%" "$suffix")
+else
+  text=$(printf '%s %d%%' "$label" "$pct")
+fi
 W=8; text=$(printf "%-*s" $W "$text"); text=${text:0:$W}
 fill=$(( pct * W / 100 ))
 dark='#313244'; ink='#11111b'; txt='#cdd6f4'
