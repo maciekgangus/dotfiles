@@ -10,7 +10,7 @@ bash install.sh   # symlinks all user configs; old files are backed up
 |---|---|---|
 | `terminal-setup/` | Ghostty, tmux, zsh + Starship, Claude usage widget | `install.sh` |
 | `nvim/` | Neovim (LazyVim) | `install.sh` |
-| `brave/` | OLED black theme, dark mode for light pages | `install.sh` + load the theme once |
+| `brave/` | OLED black theme for the browser UI | load the theme once |
 | `zsh/` | `.zshenv` | `install.sh` |
 | `git/` | Shared git settings (identity stays local) | `install.sh` |
 | `claude/` | Claude Code global instructions and keybindings | `install.sh` |
