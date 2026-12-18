@@ -16,6 +16,7 @@ link() {
 }
 
 bash "$ROOT/terminal-setup/install.sh"
+bash "$ROOT/pi/install.sh"
 link "$ROOT/nvim/.config/nvim"      "$HOME/.config/nvim"
 link "$ROOT/zsh/zshenv"             "$HOME/.zshenv"
 link "$ROOT/claude/CLAUDE.md"       "$HOME/.claude/CLAUDE.md"

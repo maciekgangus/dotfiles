@@ -1,0 +1,17 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "basalt",
+  "defaultModel": "qwen4-uncensored",
+  "defaultThinkingLevel": "medium",
+  "packages": [
+    "npm:pi-web-access"
+  ],
+  "extensions": [
+    "-builtin:mcp",
+    "-builtin:tool-search"
+  ],
+  "skills": [
+    "!~/.agents/skills/**"
+  ],
+  "enableAnalytics": false
+}

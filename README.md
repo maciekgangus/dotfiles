@@ -10,6 +10,7 @@ bash install.sh   # symlinks all user configs; old files are backed up
 |---|---|---|
 | `terminal-setup/` | Ghostty, tmux, zsh + Starship, Claude usage widget (macOS + Fedora) | `install.sh` |
 | `nvim/` | Neovim (LazyVim) | `install.sh` |
+| `pi/` | pi coding agent: local Qwen + web search, no MCP/skills (macOS + Fedora) | `install.sh` |
 | `brave/` | OLED black theme for the browser UI | load the theme once |
 | `zsh/` | `.zshenv` | `install.sh` |
 | `git/` | Shared git settings (identity stays local) | `install.sh` |
