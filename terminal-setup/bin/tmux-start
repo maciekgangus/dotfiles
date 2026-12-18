@@ -1,7 +1,7 @@
 #!/bin/bash
-# Ghostty launcher: every new window/tab becomes a NEW tmux window in session
-# "main"; old windows stay next to it. Each terminal gets its own grouped
-# session (gt-<pid>) so tabs can look at different windows independently.
+# Ghostty launcher: every new window/tab attaches to the windows of session
+# "main" (restored ones after a reboot) without creating a new empty window.
+# Each terminal gets its own grouped session (gt-<pid>) so tabs can look at different windows independently.
 RES="$HOME/.tmux/plugins/tmux-resurrect/scripts/restore.sh"
 LAST="$HOME/.local/share/tmux/resurrect/last"
 
@@ -10,9 +10,7 @@ command -v tmux >/dev/null || exec "${SHELL:-zsh}" -l
 # started from inside tmux already: just open a window
 if [ -n "$TMUX" ]; then tmux new-window -c "$PWD"; exit 0; fi
 
-cold=0
 if ! tmux has-session 2>/dev/null; then
-  cold=1
   tmux new-session -d -s main -c "$HOME"
   # restore saved windows ONCE, only on a cold server start (after reboot)
   [ -x "$RES" ] && [ -e "$LAST" ] && tmux run-shell "$RES" >/dev/null 2>&1
@@ -25,11 +23,9 @@ fi
 
 tmux has-session -t main 2>/dev/null || tmux new-session -d -s main -c "$HOME"
 
+# just attach to the existing (or restored) windows; never add an empty one.
+# the grouped session starts on main's current window (the one used last).
 args=(new-session -t main -s "gt-$$" \; set-option destroy-unattached on)
-# cold start with nothing restored: reuse the first window instead of adding an empty one
-if [ "$cold" = 0 ] || [ "$(tmux list-windows -t main | wc -l)" -gt 1 ]; then
-  args+=(\; new-window -c "$PWD")
-fi
 
 tmux "${args[@]}"
 rc=$?
