@@ -10,7 +10,7 @@ SHARE_DIR=${HOMEBREW_PREFIX:-/usr}/share
 DISABLE_AUTO_TITLE="true"
 
 typeset -U path PATH   # dedupe PATH
-path=($HOME/.local/bin $HOME/go/bin $HOME/.opencode/bin $path)
+path=($HOME/.local/bin $HOME/go/bin $path)
 
 export EDITOR=nvim
 
