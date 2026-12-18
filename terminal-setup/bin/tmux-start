@@ -14,12 +14,14 @@ if ! tmux has-session 2>/dev/null; then
   tmux new-session -d -s main -c "$HOME"
   # restore saved windows ONCE, only on a cold server start (after reboot)
   [ -x "$RES" ] && [ -e "$LAST" ] && tmux run-shell "$RES" >/dev/null 2>&1
-else
-  # drop leftover unattached terminal sessions (windows are kept in "main")
-  tmux list-sessions -F '#{session_name} #{session_attached}' 2>/dev/null \
-    | awk '$1 ~ /^gt-/ && $2 == 0 {print $1}' \
-    | while read -r s; do tmux kill-session -t "$s" 2>/dev/null; done
 fi
+
+# drop unattached terminal sessions (windows are kept in "main"). Needed also
+# right after a restore: resurrect saves the gt-* grouped sessions and brings
+# them back without destroy-unattached, so they would pile up on every reboot.
+tmux list-sessions -F '#{session_name} #{session_attached}' 2>/dev/null \
+  | awk '$1 ~ /^gt-/ && $2 == 0 {print $1}' \
+  | while read -r s; do tmux kill-session -t "$s" 2>/dev/null; done
 
 tmux has-session -t main 2>/dev/null || tmux new-session -d -s main -c "$HOME"
 
