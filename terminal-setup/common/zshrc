@@ -1,5 +1,14 @@
 # ~/.zshrc (managed in dotfiles/terminal-setup, symlinked by install.sh)
 
+# --- OS split: macOS (Homebrew) vs Fedora/Linux ---
+IS_MAC=0; [[ $OSTYPE == darwin* ]] && IS_MAC=1
+if (( IS_MAC )) && [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"   # sets PATH + HOMEBREW_PREFIX, must be first
+fi
+SHARE_DIR=${HOMEBREW_PREFIX:-/usr}/share
+# stop zsh from overwriting the tmux window title
+DISABLE_AUTO_TITLE="true"
+
 typeset -U path PATH   # dedupe PATH
 path=($HOME/.local/bin $HOME/go/bin $HOME/.opencode/bin $path)
 
@@ -43,6 +52,7 @@ zle -N zle-line-init
 
 # --- pyenv: shims on PATH now, full init only when you call `pyenv` ---
 export PYENV_ROOT="$HOME/.pyenv"
+export PYENV_VIRTUALENV_DISABLE_PROMPT=1
 path=($PYENV_ROOT/bin $PYENV_ROOT/shims $path)
 pyenv() {
   unfunction pyenv
@@ -82,11 +92,11 @@ fi
 
 # --- Aliases ---
 alias y=yazi
-alias o=xdg-open
+if (( IS_MAC )); then alias o=open; else alias o=xdg-open; fi
 
 # --- Ollama for Claude Code (disabled) ---
 # export ANTHROPIC_BASE_URL=...  (see git history / notes)
 
 # --- Plugins (syntax-highlighting must be last) ---
-source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[[ -r $SHARE_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source $SHARE_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh
+[[ -r $SHARE_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source $SHARE_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

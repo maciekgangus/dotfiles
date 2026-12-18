@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """tmux status segment: Claude 5h / 7d usage from the cache. Prints nothing
 until the first cache exists. Never touches the network."""
-import json, os, sys, time
+import json, os, subprocess, sys, time
 CACHE = os.environ.get("CLAUDE_USAGE_CACHE") or os.path.join(
     os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "claude-usage.json")
+try:
+    BG = subprocess.run(["tmux", "show", "-gv", "@bg"], capture_output=True, text=True).stdout.strip() or "#181825"
+except Exception:
+    BG = "#181825"
 L, R, ICON = "", "", "\U000f06a9"
 def col(p): return "#a6e3a1" if p < 50 else "#f9e2af" if p < 80 else "#f38ba8"
 def left(sec):
@@ -29,5 +33,5 @@ for key, label in (("five_hour", "5h"), ("seven_day", "7d")):
         s += f" #[fg=#6c7086]\u21bb{left(r - now)}"
     parts.append(s)
 if parts:
-    sys.stdout.write(f"#[fg=#313244,bg=#181825]{L}#[fg=#cba6f7,bg=#313244]{ICON} " + "  ".join(parts) +
-                     f" #[fg=#313244,bg=#181825]{R} ")
+    sys.stdout.write(f"#[fg=#313244,bg={BG}]{L}#[fg=#cba6f7,bg=#313244]{ICON} " + "  ".join(parts) +
+                     f" #[fg=#313244,bg={BG}]{R} ")

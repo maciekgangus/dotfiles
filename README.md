@@ -1,6 +1,6 @@
 # dotfiles
 
-Single source of truth for my Fedora workstation config.
+Single source of truth for my config on Fedora (workstation) and macOS.
 
 ```bash
 bash install.sh   # symlinks all user configs; old files are backed up
@@ -8,7 +8,7 @@ bash install.sh   # symlinks all user configs; old files are backed up
 
 | Directory | What | How to install |
 |---|---|---|
-| `terminal-setup/` | Ghostty, tmux, zsh + Starship, Claude usage widget | `install.sh` |
+| `terminal-setup/` | Ghostty, tmux, zsh + Starship, Claude usage widget (macOS + Fedora) | `install.sh` |
 | `nvim/` | Neovim (LazyVim) | `install.sh` |
 | `brave/` | OLED black theme for the browser UI | load the theme once |
 | `zsh/` | `.zshenv` | `install.sh` |

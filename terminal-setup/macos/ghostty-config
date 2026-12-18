@@ -1,9 +1,7 @@
-# ~/.config/ghostty/config  (symlink -> ~/dotfiles/terminal-setup/ghostty-config)
+# ~/.config/ghostty/config  (macOS; symlink -> ~/dotfiles/terminal-setup/macos/ghostty-config)
 font-family = "JetBrainsMono Nerd Font"
 font-size = 10.5
 theme = Catppuccin Mocha
-# OLED: true black background (pixels off)
-background = #000000
 
 window-padding-x = 12
 window-padding-y = 10
@@ -25,4 +23,7 @@ window-inherit-working-directory = true
 confirm-close-surface = false
 
 # every new Ghostty window/tab -> new tmux window next to the old ones
-command = /home/maciekgangus/.local/bin/tmux-start
+command = /Users/maciekgangus/.local/bin/tmux-start
+
+# macOS only: Cmd+B sends the tmux prefix (Ctrl+B = \x02), so the next key goes to tmux
+keybind = cmd+b=text:\x02

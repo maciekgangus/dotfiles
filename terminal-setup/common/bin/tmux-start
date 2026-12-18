@@ -1,7 +1,12 @@
 #!/bin/bash
 # Ghostty launcher: every new window/tab attaches to the windows of session
 # "main" (restored ones after a reboot) without creating a new empty window.
-# Each terminal gets its own grouped session (gt-<pid>) so tabs can look at different windows independently.
+# Each terminal gets its own grouped session (gt-<pid>) so tabs can look at
+# different windows independently.
+# Ghostty starts this from launchd/desktop with a minimal PATH (no Homebrew),
+# so put the usual tmux locations in front before looking for it.
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:$HOME/.local/bin:$PATH"
+
 RES="$HOME/.tmux/plugins/tmux-resurrect/scripts/restore.sh"
 LAST="$HOME/.local/share/tmux/resurrect/last"
 
