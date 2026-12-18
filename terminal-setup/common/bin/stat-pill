@@ -6,7 +6,9 @@ BG=$(tmux show -gv @bg 2>/dev/null); BG=${BG:-#181825}
 case "$1" in
   cpu)  label=CPU;  col='#89b4fa'; raw=$("$T/tmux-cpu/scripts/cpu_percentage.sh" 2>/dev/null) ;;
   ram)  label=RAM;  col='#cba6f7'; raw=$("$T/tmux-cpu/scripts/ram_percentage.sh" 2>/dev/null) ;;
-  bat)  label=BAT;  col='#a6e3a1'; raw=$("$T/tmux-battery/scripts/battery_percentage.sh" 2>/dev/null) ;;
+  bat)  # desktop without a battery (e.g. the Fedora workstation): show nothing
+        if [ "$(uname -s)" != Darwin ] && ! ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then exit 0; fi
+        label=BAT;  col='#a6e3a1'; raw=$("$T/tmux-battery/scripts/battery_percentage.sh" 2>/dev/null) ;;
   swap) label=SWP;  col='#f9e2af'
         if [ "$(uname -s)" = Darwin ]; then
           raw=$(sysctl -n vm.swapusage | awk '{t=$3; u=$6; sub(/M/,"",t); sub(/M/,"",u); if (t+0>0) printf "%.0f%%", u/t*100; else print "0%"}')
