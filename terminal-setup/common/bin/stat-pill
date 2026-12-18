@@ -1,6 +1,6 @@
 #!/bin/bash
 # tmux status segment: a rounded pill whose background fills up to the metric's percent.
-# usage: stat-pill cpu|ram|swap|bat   (prints nothing if the metric is unavailable)
+# usage: stat-pill cpu|ram|swap|gpu|bat   (prints nothing if the metric is unavailable)
 T=$HOME/.tmux/plugins
 BG=$(tmux show -gv @bg 2>/dev/null); BG=${BG:-#181825}
 case "$1" in
@@ -9,6 +9,10 @@ case "$1" in
   bat)  # desktop without a battery (e.g. the Fedora workstation): show nothing
         if [ "$(uname -s)" != Darwin ] && ! ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then exit 0; fi
         label=BAT;  col='#a6e3a1'; raw=$("$T/tmux-battery/scripts/battery_percentage.sh" 2>/dev/null) ;;
+  gpu)  # NVIDIA only (Fedora workstation); nothing on macOS / without nvidia-smi
+        command -v nvidia-smi >/dev/null 2>&1 || exit 0
+        label=GPU;  col='#fab387'
+        raw=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -1) ;;
   swap) label=SWP;  col='#f9e2af'
         if [ "$(uname -s)" = Darwin ]; then
           raw=$(sysctl -n vm.swapusage | awk '{t=$3; u=$6; sub(/M/,"",t); sub(/M/,"",u); if (t+0>0) printf "%.0f%%", u/t*100; else print "0%"}')
