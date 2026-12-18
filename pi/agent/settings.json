@@ -4,7 +4,17 @@
   "defaultModel": "qwen4-uncensored",
   "defaultThinkingLevel": "medium",
   "packages": [
-    "npm:pi-web-access"
+    "npm:pi-web-access",
+    "npm:cc-safety-net",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:pi-lens",
+    {
+      "source": "npm:pi-background-tasks",
+      "extensions": [
+        "!dist/extensions/anthropic-attribution.js"
+      ]
+    }
   ],
   "enableAnalytics": false,
   "images": {

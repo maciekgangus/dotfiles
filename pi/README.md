@@ -1,6 +1,6 @@
 # pi
 
-Lean [pi](https://pi.dev) setup for testing models: one extension (web search), built-in MCP
+Lean [pi](https://pi.dev) setup for testing models: a few extensions (below), built-in MCP
 and global skills (`~/.agents/skills`) left on, images on for every model.
 Same files on macOS and Fedora.
 
@@ -16,6 +16,17 @@ bash pi/install.sh --update   # reinstall the latest pi
 | `agent/web-search.json` | `pi-web-access`: plain results, never calls a model itself (keyless Exa / DuckDuckGo) |
 
 Pi writes through the symlinks, so `pi install …` or `/settings` changes show up here as git diffs.
+
+## Extensions (`packages` in `agent/settings.json`)
+
+| Package | Gives |
+|---|---|
+| `pi-web-access` | `web_search`, `fetch_content` (retrieval-only, keyless) |
+| `cc-safety-net` | blocks destructive commands (`git reset --hard`, `rm -rf` outside the project, secret files) |
+| `@juicesharp/rpiv-ask-user-question` | model can ask you a structured question (TUI) |
+| `@juicesharp/rpiv-todo` | live todo overlay |
+| `pi-lens` | LSP / linter / type-check diagnostics, symbol search |
+| `pi-background-tasks` | `bg_run` & co for long shell jobs. `PI_BG_FEATURES=process` (zshrc) keeps its sub-agents off; its Claude Code OAuth "attribution" entrypoint is excluded in settings |
 
 ## API keys (never in this repo)
 
