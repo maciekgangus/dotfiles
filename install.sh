@@ -22,4 +22,3 @@ link "$ROOT/claude/CLAUDE.md"       "$HOME/.claude/CLAUDE.md"
 link "$ROOT/claude/keybindings.json" "$HOME/.claude/keybindings.json"
 git config --global --get-all include.path | grep -qxF "$ROOT/git/config" ||
   git config --global --add include.path "$ROOT/git/config"
-[ -x /usr/bin/brave-browser ] && bash "$ROOT/brave/install.sh"
