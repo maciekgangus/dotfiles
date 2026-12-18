@@ -6,12 +6,12 @@
   "packages": [
     "npm:pi-web-access"
   ],
-  "extensions": [
-    "-builtin:mcp",
-    "-builtin:tool-search"
-  ],
-  "skills": [
-    "!~/.agents/skills/**"
-  ],
-  "enableAnalytics": false
+  "enableAnalytics": false,
+  "images": {
+    "autoResize": true,
+    "blockImages": false
+  },
+  "terminal": {
+    "showImages": true
+  }
 }
